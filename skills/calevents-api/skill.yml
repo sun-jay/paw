@@ -1,5 +1,5 @@
 name: calevents-api
-version: 1
+version: 2
 secrets: {}
 skill_dependencies: []
 
@@ -36,7 +36,7 @@ docs: |
 
   #### Readable (return condensed markdown)
 
-  - `readable_upcomingEvents(limit?)` — upcoming events formatted with links
+  - `readable_upcomingEvents(limit?)` — upcoming events formatted with links and a reusable date formatter
   - `readable_searchEvents(query, limit?)` — search events by keyword, return matches
   - `readable_clubDirectory()` — list clubs with event counts
 
