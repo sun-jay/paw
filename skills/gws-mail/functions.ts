@@ -138,6 +138,20 @@ export async function raw_calendarList(
 // Readable layer
 // ---------------------------------------------------------------------------
 
+function summaryLine(messageId: string): string {
+  const params = JSON.stringify({
+    userId: "me", id: messageId, format: "metadata",
+    metadataHeaders: ["Subject", "From", "Date"],
+  }).replace(/'/g, "'\\''");
+  const message = gwsJson(
+    `gmail users messages get --params '${params}' --format json`
+  );
+  const headers: { name: string; value: string }[] = message.payload?.headers ?? [];
+  const get = (name: string) =>
+    headers.find(h => h.name.toLowerCase() === name)?.value ?? "";
+  return `- **${get("subject")}** — from ${get("from")} — ${get("date")} (id: ${messageId})`;
+}
+
 export async function readable_triage(): Promise<string> {
   try {
     const result = await raw_triage();
@@ -149,11 +163,7 @@ export async function readable_triage(): Promise<string> {
     // Fetch headers for each message (up to 10)
     for (const m of messages.slice(0, 10)) {
       try {
-        const full = await raw_getMessage(m.id);
-        const headers = full.payload?.headers ?? [];
-        const get = (name: string) =>
-          headers.find((h: any) => h.name.toLowerCase() === name.toLowerCase())?.value ?? "";
-        lines.push(`- **${get("Subject")}** — from ${get("From")} — ${get("Date")} (id: ${m.id})`);
+        lines.push(summaryLine(m.id));
       } catch {
         lines.push(`- Message ${m.id} (could not fetch details)`);
       }
@@ -217,15 +227,7 @@ export async function readable_searchMessages(query: string): Promise<string> {
     // Fetch headers for each message (up to 10)
     for (const m of messages.slice(0, 10)) {
       try {
-        const full = await raw_getMessage(m.id);
-        const headers = full.payload?.headers ?? [];
-        const get = (name: string) =>
-          headers.find(
-            (h: any) => h.name.toLowerCase() === name.toLowerCase()
-          )?.value ?? "";
-        lines.push(
-          `- **${get("Subject")}** — from ${get("From")} — ${get("Date")} (id: ${m.id})`
-        );
+        lines.push(summaryLine(m.id));
       } catch {
         lines.push(`- Message ${m.id} (could not fetch details)`);
       }
