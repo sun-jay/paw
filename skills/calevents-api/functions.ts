@@ -103,14 +103,19 @@ function eventLink(eventId: string): string {
   return `https://www.calevents.app/events?event=${eventId}`;
 }
 
+let dateFormatter: Intl.DateTimeFormat | undefined;
+
 function fmtDate(dateStr: string | null | undefined): string {
   if (!dateStr) return "no date";
-  return new Date(dateStr + "T00:00:00").toLocaleDateString("en-US", {
+  const date = new Date(dateStr + "T00:00:00");
+  if (Number.isNaN(date.getTime())) return "Invalid Date";
+  dateFormatter ??= new Intl.DateTimeFormat("en-US", {
     timeZone: TZ,
     weekday: "short",
     month: "short",
     day: "numeric",
   });
+  return dateFormatter.format(date);
 }
 
 function fmtTime(time: string | null): string {
