@@ -1,5 +1,5 @@
 name: gws-mail
-version: 2
+version: 3
 secrets:
   GWS_CLIENT_ID: op://paw_vault/GWS-CLI/client_id
   GWS_CLIENT_SECRET: op://paw_vault/GWS-CLI/client_secret
@@ -63,6 +63,9 @@ docs: |
   - `raw_calendarList(timeMin?, timeMax?)` — calendar events
 
   #### Readable (return condensed markdown)
+
+  Inbox and search summaries request only Subject, From and Date for the
+  first ten messages. Single-message reads still fetch the full content.
 
   - `readable_triage()` — formatted inbox summary
   - `readable_getMessage(messageId)` — formatted single message
